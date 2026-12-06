@@ -38,7 +38,7 @@ Ekrany:
 - `harmonogram.html` - mój harmonogram (na razie pusty)
 - `rejestracja.html` - formularz
 
-Wspólne style są w `css/style.css`, nagłówek i stopka w `js/layout.js`.
-Dane referatów są w `data/referaty.json`.
+Wspólne style są w `style.css`, nagłówek i stopka w `layout.js`.
+Dane referatów są w `referaty.json`, zdjęcia prelegentów to pliki `1.svg`–`15.svg`.
 
 Strona wczytuje dane przez fetch, więc trzeba ją otwierać przez serwer (np. GitHub Pages), a nie dwuklikiem.

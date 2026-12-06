@@ -1,7 +1,7 @@
 // wczytanie referatow z pliku json
 
 async function wczytajReferaty() {
-  const odp = await fetch("data/referaty.json");
+  const odp = await fetch("referaty.json");
   return await odp.json();
 }
 
