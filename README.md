@@ -27,7 +27,7 @@ Etykiety nad polami i wartości domyślne w formularzu rejestracji,
 
 Walidacja w czasie rzeczywistym z komunikatami pod polami,
 
-Zlinearyzowany układ jednokolumnowy na wąskich ekranach.
+Zlinearyzowany układ jednokolumnowy na awąskich ekranach.
 
 ## Etap K2
 
