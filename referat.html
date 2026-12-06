@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Szczegóły referatu - Studencka konferencja naukowa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-strona="program">
+
+<main>
+  <p><a href="program.html">&larr; Wróć do programu</a></p>
+  <div id="szczegoly">Wczytywanie...</div>
+</main>
+
+<script src="js/layout.js"></script>
+<script src="js/dane.js"></script>
+<script>
+  // id referatu bierzemy z adresu, np. referat.html?id=3
+  const id = Number(new URLSearchParams(location.search).get("id"));
+
+  wczytajReferaty().then(referaty => {
+    const r = referaty.find(x => x.id === id);
+    const div = document.getElementById("szczegoly");
+
+    if (!r) {
+      div.innerHTML = "<h1>Nie znaleziono referatu</h1><p><a href='program.html'>Wróć do programu</a></p>";
+      return;
+    }
+
+    const miejsca = r.wolne_miejsca === 0 ? "brak wolnych miejsc" : r.wolne_miejsca;
+
+    div.innerHTML = `
+      ${zdjecie(r, "zdjecie-duze")}
+      <h1>${esc(r.tytul)}</h1>
+      <p><b>Autor:</b> ${esc(r.autor)} (${esc(r.afiliacja)})</p>
+      <p><b>Sesja:</b> ${esc(r.sesja)}</p>
+      <p><b>Termin:</b> ${esc(r.dzien)}, ${esc(r.godzina)}</p>
+      <p><b>Sala:</b> ${esc(r.sala)}</p>
+      <p><b>Wolne miejsca:</b> ${miejsca}</p>
+      <h2>Abstrakt</h2>
+      <p>${esc(r.abstrakt)}</p>`;
+  });
+</script>
+</body>
+</html>

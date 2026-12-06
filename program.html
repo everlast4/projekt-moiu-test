@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program - Studencka konferencja naukowa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-strona="program">
+
+<main>
+  <p><a href="index.html">&larr; Powrót na Start</a></p>
+  <h1>Program konferencji</h1>
+
+  <ul class="lista" id="lista"></ul>
+</main>
+
+<script src="js/layout.js"></script>
+<script src="js/dane.js"></script>
+<script>
+  wczytajReferaty().then(referaty => {
+    let html = "";
+    for (const r of referaty) {
+      html += `
+        <li>
+          ${zdjecie(r, "")}
+          <div>
+            <h3><a href="referat.html?id=${r.id}">${esc(r.tytul)}</a></h3>
+            <p class="info">${esc(r.dzien)}, ${esc(r.godzina)}, ${esc(r.sala)} | ${esc(r.sesja)}</p>
+            <p class="info">${esc(r.autor)} (${esc(r.afiliacja)})</p>
+          </div>
+        </li>`;
+    }
+    document.getElementById("lista").innerHTML = html;
+  });
+</script>
+</body>
+</html>

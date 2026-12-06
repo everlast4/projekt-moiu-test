@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rejestracja - Studencka konferencja naukowa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-strona="rejestracja">
+
+<main>
+  <p><a href="index.html">&larr; Powrót na Start</a></p>
+  <h1>Rejestracja / Zgłoszenie referatu</h1>
+  <p>Pola oznaczone * są obowiązkowe.</p>
+
+  <form id="formularz">
+    <div class="pole">
+      Typ uczestnictwa *<br>
+      <label><input type="radio" name="rola" value="sluchacz" checked> Słuchacz</label>
+      <label><input type="radio" name="rola" value="prelegent"> Prelegent</label>
+    </div>
+
+    <div class="pole">
+      <label for="imie">Imię i nazwisko *</label>
+      <input type="text" id="imie" name="imie">
+    </div>
+
+    <div class="pole">
+      <label for="email">Adres e-mail (uczelniany) *</label>
+      <input type="email" id="email" name="email">
+    </div>
+
+    <div class="pole">
+      <label for="tytul">Tytuł referatu (tylko prelegent)</label>
+      <input type="text" id="tytul" name="tytul">
+    </div>
+
+    <div class="pole">
+      <label for="sesja">Sesja (tylko prelegent)</label>
+      <select id="sesja" name="sesja">
+        <option value="">-- wybierz --</option>
+        <option>Sztuczna Inteligencja</option>
+        <option>Inżynieria Danych</option>
+        <option>Cyberbezpieczeństwo</option>
+        <option>UX/UI i Dostępność</option>
+      </select>
+    </div>
+
+    <div class="pole">
+      <label for="abstrakt">Abstrakt (tylko prelegent, max 1500 znaków)</label>
+      <textarea id="abstrakt" name="abstrakt"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-glowny">Wyślij zgłoszenie</button>
+    <a class="btn" href="index.html">Anuluj</a>
+  </form>
+</main>
+
+<script src="js/layout.js"></script>
+<script>
+  // walidacja i zapis beda w L8
+  document.getElementById("formularz").addEventListener("submit", e => {
+    e.preventDefault();
+    alert("Wysyłanie zgłoszeń jeszcze nie działa.");
+  });
+</script>
+</body>
+</html>

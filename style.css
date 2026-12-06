@@ -1,0 +1,165 @@
+/* wspolne style dla wszystkich ekranow */
+
+:root {
+  --kolor-glowny: #1f3a68;
+  --kolor-tekst: #222;
+  --kolor-szary: #666;
+  --kolor-ramka: #ccc;
+  --kolor-tlo: #fff;
+  --font: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--kolor-tekst);
+  background: var(--kolor-tlo);
+}
+
+header {
+  background: var(--kolor-glowny);
+  color: #fff;
+  padding: 10px 20px;
+}
+
+header .logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  margin-top: 6px;
+}
+
+nav a {
+  color: #fff;
+  margin-right: 15px;
+}
+
+nav a.aktywny {
+  font-weight: bold;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 60vh;
+}
+
+footer {
+  border-top: 1px solid var(--kolor-ramka);
+  color: var(--kolor-szary);
+  font-size: 14px;
+  padding: 10px 20px;
+}
+
+a {
+  color: var(--kolor-glowny);
+}
+
+/* przyciski */
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--kolor-ramka);
+  background: #eee;
+  color: var(--kolor-tekst);
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-glowny {
+  background: var(--kolor-glowny);
+  border-color: var(--kolor-glowny);
+  color: #fff;
+}
+
+/* start */
+.punkt {
+  border: 1px solid var(--kolor-ramka);
+  padding: 10px 15px;
+  margin-bottom: 10px;
+}
+
+.punkt-glowny {
+  border: 2px solid var(--kolor-glowny);
+}
+
+/* lista */
+.lista {
+  list-style: none;
+  padding: 0;
+}
+
+.lista li {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid var(--kolor-ramka);
+  padding: 10px 0;
+}
+
+.lista h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.info {
+  color: var(--kolor-szary);
+  font-size: 14px;
+  margin: 0;
+}
+
+.zdjecie {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.brak-zdjecia {
+  border: 1px dashed var(--kolor-ramka);
+  color: var(--kolor-szary);
+  font-size: 10px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zdjecie-duze {
+  width: 120px;
+  height: 120px;
+}
+
+/* dlugie tytuly nie moga rozwalic ukladu */
+h1, h3 {
+  overflow-wrap: break-word;
+}
+
+/* formularz */
+.pole {
+  margin-bottom: 12px;
+}
+
+.pole label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.pole input[type="text"],
+.pole input[type="email"],
+.pole select,
+.pole textarea {
+  width: 100%;
+  max-width: 450px;
+  padding: 5px;
+  font-family: var(--font);
+  box-sizing: border-box;
+}
+
+.pole textarea {
+  height: 100px;
+}
